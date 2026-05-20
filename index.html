@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figma — AI Win Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fig: #7B61FF;
+    --fig-light: #EDE9FF;
+    --fig-pale: #F7F5FF;
+    --ink: #0D0D0D;
+    --mid: #4A4A4A;
+    --soft: #888;
+    --rule: #E2DDF5;
+    --paper: #FAFAF9;
+    --green: #059669;
+    --red: #C9372C;
+    --amber: #946200;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--mid); font-family: 'Syne', sans-serif; font-size: 15px; line-height: 1.7; }
+
+  #bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--fig); width: 0%; z-index: 99; transition: width .1s; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(250,250,249,.93); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 40px; height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-size: 16px; font-weight: 800; color: var(--fig); }
+  .logo span { color: var(--ink); }
+  .badge { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--fig); background: var(--fig-light); padding: 3px 10px; border-radius: 100px; }
+
+  /* HERO */
+  .hero {
+    background: var(--ink); padding: 120px 40px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; opacity: .05;
+    background-image: linear-gradient(var(--fig) 1px, transparent 1px), linear-gradient(90deg, var(--fig) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-glow {
+    position: absolute; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,97,255,.35) 0%, transparent 70%);
+    top: -150px; right: -80px; pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 860px; }
+  .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fig); margin-bottom: 20px; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(44px, 6vw, 80px); color: #fff; font-weight: 400; line-height: 1.05; margin-bottom: 20px; }
+  h1 em { font-style: italic; color: var(--fig); }
+  .hero p { font-size: 16px; color: rgba(255,255,255,.5); max-width: 520px; line-height: 1.65; margin-bottom: 48px; }
+  .stats { display: flex; gap: 40px; flex-wrap: wrap; }
+  .stat-n { font-family: 'DM Serif Display', serif; font-size: 36px; color: #fff; line-height: 1; }
+  .stat-l { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-top: 3px; }
+
+  /* BODY */
+  .doc { max-width: 860px; margin: 0 auto; padding: 64px 40px 100px; }
+
+  .sec { margin-bottom: 64px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .sec-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--fig); background: var(--fig-light); padding: 3px 8px; border-radius: 4px; letter-spacing: .1em; }
+  .sec-rule { flex: 1; height: 1px; background: var(--rule); }
+  h2 { font-family: 'DM Serif Display', serif; font-size: clamp(24px, 3.5vw, 36px); color: var(--ink); font-weight: 400; margin-bottom: 12px; line-height: 1.2; }
+  .lead { font-size: 15px; color: var(--soft); max-width: 580px; margin-bottom: 28px; line-height: 1.75; }
+
+  /* CALLOUT */
+  .callout { border-left: 3px solid var(--fig); background: var(--fig-pale); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 24px 0; }
+  .callout-lbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--fig); margin-bottom: 6px; }
+  .callout p { font-size: 14px; color: var(--ink); font-style: italic; line-height: 1.6; }
+  .callout.warn { border-color: var(--amber); background: #FFF8E6; }
+  .callout.warn .callout-lbl { color: var(--amber); }
+  .callout.ok { border-color: var(--green); background: #E3FCEF; }
+  .callout.ok .callout-lbl { color: var(--green); }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--rule); margin: 24px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead tr { background: var(--fig); }
+  thead th { padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #fff; }
+  tbody tr:nth-child(even) { background: var(--fig-pale); }
+  tbody td { padding: 11px 16px; border-top: 1px solid var(--rule); color: var(--mid); }
+  tbody td:first-child { font-weight: 700; color: var(--ink); }
+  .tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 100px; }
+  .tag.r { background: #FFEDEC; color: var(--red); }
+  .tag.a { background: #FFF8E6; color: var(--amber); }
+  .tag.g { background: #E3FCEF; color: var(--green); }
+
+  /* PILLARS */
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+  .pillar { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 22px; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .pillar::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--fig); }
+  .pillar:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(123,97,255,.1); }
+  .pillar-n { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--fig-light); line-height: 1; margin-bottom: 8px; }
+  .pillar h3 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .pillar p { font-size: 13px; color: var(--soft); line-height: 1.6; }
+
+  /* ROADMAP */
+  .roadmap { margin: 24px 0; }
+  .phase { display: grid; grid-template-columns: 120px 1fr; gap: 0 24px; position: relative; }
+  .phase::after { content: ''; position: absolute; left: 119px; top: 24px; bottom: 0; width: 1px; background: var(--rule); }
+  .phase:last-child::after { display: none; }
+  .ph-time { padding: 18px 0; text-align: right; }
+  .ph-lbl { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--fig); background: var(--fig-light); padding: 3px 8px; border-radius: 4px; display: inline-block; line-height: 1.5; }
+  .ph-dot { position: absolute; left: 113px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--fig); border: 3px solid var(--paper); box-shadow: 0 0 0 2px var(--fig); }
+  .ph-body { padding: 14px 0 36px 14px; }
+  .ph-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .ph-desc { font-size: 13px; color: var(--soft); line-height: 1.65; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: 'DM Mono', monospace; font-size: 11px; background: #fff; border: 1px solid var(--rule); padding: 3px 10px; border-radius: 6px; color: var(--mid); }
+
+  /* AVOID LIST */
+  .avoid { list-style: none; padding: 0; }
+  .avoid li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--rule); font-size: 14px; position: relative; color: var(--mid); }
+  .avoid li::before { content: '×'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+  .avoid li:last-child { border: none; }
+  .avoid strong { color: var(--ink); }
+
+  footer { background: var(--ink); color: rgba(255,255,255,.3); text-align: center; padding: 32px; font-family: 'DM Mono', monospace; font-size: 11px; }
+  footer span { color: var(--fig); }
+
+  @media(max-width:600px) {
+    nav { padding: 0 20px; }
+    .hero { padding: 90px 20px 60px; }
+    .doc { padding: 48px 20px 80px; }
+    .phase { grid-template-columns: 90px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<nav>
+  <div class="logo">figma <span>× AI</span></div>
+  <div class="badge">May 2026 · Confidential</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">// Strategy Memo</div>
+    <h1>How Figma<br><em>wins</em> in AI</h1>
+    <p>The canvas is contested. Vibe-coding tools, Google, and AI-native builders are all threatening Figma's core workflow. Here's the path forward.</p>
+    <div class="stats">
+      <div><div class="stat-n">540K</div><div class="stat-l">Paid Teams</div></div>
+      <div><div class="stat-n">131%</div><div class="stat-l">NDR ≥$10K</div></div>
+      <div><div class="stat-n">72%</div><div class="stat-l">Designers Using AI</div></div>
+      <div><div class="stat-n">30%</div><div class="stat-l">Enterprise on Make (WAU)</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="doc">
+
+  <!-- SITUATION -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">01</span><div class="sec-rule"></div></div>
+    <h2>The Situation</h2>
+    <p class="lead">Figma's post-IPO metrics are strong — but Google Stitch's March 2026 "vibe design" launch dropped Figma's stock 12% in a day. The threat is real.</p>
+    <div class="callout ok">
+      <div class="callout-lbl">✦ Strength</div>
+      <p>No competitor has Figma's design graph. 540K teams' components, tokens, and systems live here. That context is the moat.</p>
+    </div>
+    <div class="callout warn">
+      <div class="callout-lbl">⚠ Pressure</div>
+      <p>Lovable, v0, and Bolt are capturing the intent-first workflow that used to begin in Figma. AI-native tools are inverting the design process.</p>
+    </div>
+  </section>
+
+  <!-- THREATS -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><div class="sec-rule"></div></div>
+    <h2>Key Competitors</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Their Wedge</th><th>Threat</th></tr></thead>
+        <tbody>
+          <tr><td>Google Stitch</td><td>Vibe design, voice canvas, 550 free gens/mo</td><td><span class="tag r">High</span></td></tr>
+          <tr><td>Lovable</td><td>Prompt → deployed full-stack app in under an hour</td><td><span class="tag r">High</span></td></tr>
+          <tr><td>v0 by Vercel</td><td>Best-quality React/Tailwind component generation</td><td><span class="tag a">Medium</span></td></tr>
+          <tr><td>Cursor / Claude Code</td><td>Repo-level agentic coding, replaces handoff</td><td><span class="tag a">Medium</span></td></tr>
+          <tr><td>Framer</td><td>Design → live website, instant publish</td><td><span class="tag a">Medium</span></td></tr>
+          <tr><td>Adobe Firefly</td><td>Brand-safe generative assets, enterprise trust</td><td><span class="tag g">Low–Med</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STRATEGY -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><div class="sec-rule"></div></div>
+    <h2>Five Pillars to Win</h2>
+    <p class="lead">Don't out-Lovable Lovable. Win by being the only platform where AI generation is grounded in your team's design system.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-n">01</div>
+        <h3>Make the Design System the AI's Context</h3>
+        <p>AI in Figma should know your tokens, components, and brand rules before generating a single frame. No competitor can replicate this.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">02</div>
+        <h3>Close Design → Production</h3>
+        <p>Deepen Code Connect and MCP. Make the path from canvas to merged PR frictionless. Own the pipeline, not just the canvas.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">03</div>
+        <h3>Free Tier for Make</h3>
+        <p>Unbundle Figma Make. Drive top-of-funnel with non-designer builders — PMs, founders, researchers — who become Figma-native by default.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">04</div>
+        <h3>AI as Collaborator, Not Just Generator</h3>
+        <p>AI-powered design reviews, accessibility audits, and brand-consistency checks inside the canvas. Collaboration is Figma's DNA — extend it to AI.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">05</div>
+        <h3>Win the Enterprise AI Budget</h3>
+        <p>Compliance-safe AI, SSO-governed AI settings, and no training on customer assets. These are table stakes for the $100K+ buyer in 2026.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="callout-lbl">✦ Core Thesis</div>
+      <p>AI generation without context is worthless. Figma owns the richest context layer in product design. The strategy is to make that context indispensable.</p>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><div class="sec-rule"></div></div>
+    <h2>Roadmap</h2>
+    <div class="roadmap">
+      <div class="phase">
+        <div class="ph-time"><div class="ph-lbl">H1 2026</div></div>
+        <div class="ph-dot"></div>
+        <div class="ph-body">
+          <div class="ph-title">Defend &amp; Differentiate</div>
+          <div class="ph-desc">Ship fast. Counter the Stitch narrative. Launch Make free tier and design-system-aware AI generation.</div>
+          <div class="chips"><span class="chip">Make free tier</span><span class="chip">Design system context</span><span class="chip">First Draft v2</span><span class="chip">AI brand audit</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="ph-time"><div class="ph-lbl">H2 2026</div></div>
+        <div class="ph-dot"></div>
+        <div class="ph-body">
+          <div class="ph-title">Expand the Pipeline</div>
+          <div class="ph-desc">Become the hub of the AI dev workflow. Win enterprise AI governance conversations.</div>
+          <div class="chips"><span class="chip">Deep Code Connect</span><span class="chip">Figma → PR</span><span class="chip">Enterprise AI governance</span><span class="chip">AI review layer</span></div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="ph-time"><div class="ph-lbl">2027</div></div>
+        <div class="ph-dot"></div>
+        <div class="ph-body">
+          <div class="ph-title">Define a New Category</div>
+          <div class="ph-desc">From design tool to AI product platform: intent in, shipped product out, design system as the single source of truth.</div>
+          <div class="chips"><span class="chip">Intent-to-production platform</span><span class="chip">Multi-surface systems</span><span class="chip">New pricing model</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT NOT TO DO -->
+  <section class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><div class="sec-rule"></div></div>
+    <h2>What Not To Do</h2>
+    <ul class="avoid">
+      <li><strong>Don't try to be Lovable.</strong> Full-stack app gen from prompt is a different market. Figma's customer is a team that ships at scale, not a solo founder.</li>
+      <li><strong>Don't race Google on free tier volume.</strong> They have unlimited budget. Compete on context quality, not generation quantity.</li>
+      <li><strong>Don't neglect the designer.</strong> 72% of designers use generative AI. Tools that alienate this audience while chasing non-designers will lose both.</li>
+      <li><strong>Don't over-bundle.</strong> Gating every AI feature behind premium plans limits habit formation. Seed broadly, monetize on value.</li>
+      <li><strong>Don't ignore the MCP ecosystem.</strong> Cursor and Claude Code using Figma context via MCP is distribution — treat it as a growth channel.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>Figma AI Strategy · <span>Confidential</span> · May 2026</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('bar').style.width = p + '%';
+  });
+  const obs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.pillar, .phase').forEach(el => {
+    el.style.cssText += 'opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
