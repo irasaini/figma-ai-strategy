@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Figma — Next Steps After the Agent</title>
+<title>Figma post-agent — some thoughts</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -31,117 +31,82 @@
     padding: 0 40px; height: 52px;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .logo { font-size: 16px; font-weight: 800; color: var(--fig); }
+  .logo { font-size: 15px; font-weight: 800; color: var(--fig); letter-spacing: -.3px; }
   .logo span { color: var(--ink); }
-  .badge-wrap { display: flex; gap: 8px; align-items: center; }
-  .badge { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--fig); background: var(--fig-light); padding: 3px 10px; border-radius: 100px; }
-  .badge.new { background: #DCFCE7; color: var(--green); }
+  .badge { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--soft); background: #F1F0EE; padding: 3px 10px; border-radius: 100px; }
 
-  /* HERO */
   .hero {
-    background: var(--ink); padding: 120px 40px 80px;
+    padding: 130px 40px 72px;
     position: relative; overflow: hidden;
+    background: var(--ink);
   }
   .hero-bg {
-    position: absolute; inset: 0; opacity: .05;
+    position: absolute; inset: 0; opacity: .04;
     background-image: linear-gradient(var(--fig) 1px, transparent 1px), linear-gradient(90deg, var(--fig) 1px, transparent 1px);
     background-size: 48px 48px;
   }
   .hero-glow {
-    position: absolute; width: 500px; height: 500px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(123,97,255,.35) 0%, transparent 70%);
-    top: -150px; right: -80px; pointer-events: none;
+    position: absolute; width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,97,255,.3) 0%, transparent 70%);
+    top: -160px; right: -60px; pointer-events: none;
   }
-  .hero-inner { position: relative; max-width: 860px; }
-  .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fig); margin-bottom: 20px; }
-  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(40px, 5.5vw, 72px); color: #fff; font-weight: 400; line-height: 1.05; margin-bottom: 20px; }
+  .hero-inner { position: relative; max-width: 760px; }
+  .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 24px; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(36px, 5vw, 64px); color: #fff; font-weight: 400; line-height: 1.08; margin-bottom: 24px; }
   h1 em { font-style: italic; color: var(--fig); }
-  .hero p { font-size: 16px; color: rgba(255,255,255,.5); max-width: 560px; line-height: 1.65; margin-bottom: 40px; }
-  .hero-update {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(5,150,105,.15); border: 1px solid rgba(5,150,105,.3);
-    padding: 10px 16px; border-radius: 8px; margin-bottom: 32px;
-  }
-  .hero-update-dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; flex-shrink: 0; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
-  .hero-update span { font-family: 'DM Mono', monospace; font-size: 12px; color: #34D399; letter-spacing: .05em; }
+  .hero-sub { font-size: 15px; color: rgba(255,255,255,.4); max-width: 520px; line-height: 1.7; }
 
-  /* BODY */
-  .doc { max-width: 860px; margin: 0 auto; padding: 64px 40px 100px; }
+  .doc { max-width: 760px; margin: 0 auto; padding: 64px 40px 100px; }
   .sec { margin-bottom: 64px; }
-  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
   .sec-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--fig); background: var(--fig-light); padding: 3px 8px; border-radius: 4px; letter-spacing: .1em; }
   .sec-rule { flex: 1; height: 1px; background: var(--rule); }
-  h2 { font-family: 'DM Serif Display', serif; font-size: clamp(24px, 3.5vw, 36px); color: var(--ink); font-weight: 400; margin-bottom: 12px; line-height: 1.2; }
-  .lead { font-size: 15px; color: var(--soft); max-width: 600px; margin-bottom: 28px; line-height: 1.75; }
+  h2 { font-family: 'DM Serif Display', serif; font-size: clamp(22px, 3vw, 32px); color: var(--ink); font-weight: 400; margin-bottom: 10px; line-height: 1.25; }
+  .lead { font-size: 15px; color: var(--soft); max-width: 580px; margin-bottom: 28px; line-height: 1.8; }
 
-  /* STATUS BANNER */
-  .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 24px 0 40px; }
-  .status-card {
-    border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px;
-    background: #fff; display: flex; flex-direction: column; gap: 6px;
-  }
-  .status-card-top { display: flex; align-items: center; justify-content: space-between; }
-  .status-card h4 { font-size: 13px; font-weight: 700; color: var(--ink); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .dot.done { background: var(--green); }
-  .dot.partial { background: var(--amber); }
-  .dot.open { background: var(--soft); }
-  .status-card p { font-size: 12px; color: var(--soft); line-height: 1.5; }
-  .status-lbl { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
-  .status-lbl.done { color: var(--green); }
-  .status-lbl.partial { color: var(--amber); }
-  .status-lbl.open { color: var(--soft); }
+  /* OBSERVATION CARDS */
+  .obs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 24px 0; }
+  .obs-card { background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 20px; }
+  .obs-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; gap: 8px; }
+  .obs-card h4 { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .dot-lbl { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .dot.g { background: var(--green); }
+  .dot.a { background: var(--amber); }
+  .dot.s { background: #CBD5E1; }
+  .dot-text { font-family: 'DM Mono', monospace; font-size: 10px; }
+  .dot-text.g { color: var(--green); }
+  .dot-text.a { color: var(--amber); }
+  .dot-text.s { color: var(--soft); }
+  .obs-card p { font-size: 13px; color: var(--soft); line-height: 1.65; }
 
   /* CALLOUT */
   .callout { border-left: 3px solid var(--fig); background: var(--fig-pale); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 24px 0; }
   .callout-lbl { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--fig); margin-bottom: 6px; }
-  .callout p { font-size: 14px; color: var(--ink); font-style: italic; line-height: 1.6; }
-  .callout.warn { border-color: var(--amber); background: #FFF8E6; }
-  .callout.warn .callout-lbl { color: var(--amber); }
-  .callout.ok { border-color: var(--green); background: #E3FCEF; }
-  .callout.ok .callout-lbl { color: var(--green); }
+  .callout p { font-size: 14px; color: var(--ink); font-style: italic; line-height: 1.65; }
+  .callout.note { border-color: #CBD5E1; background: #F8FAFC; }
+  .callout.note .callout-lbl { color: var(--soft); }
 
-  /* NEXT STEPS */
-  .steps { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
-  .step {
-    display: grid; grid-template-columns: 48px 1fr; gap: 0 20px;
-    position: relative;
+  /* QUESTIONS */
+  .qs { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+  .q {
+    background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+    padding: 18px 20px; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start;
   }
-  .step::after { content: ''; position: absolute; left: 23px; top: 44px; bottom: 0; width: 1px; background: var(--rule); }
-  .step:last-child::after { display: none; }
-  .step-icon {
-    width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--rule);
-    background: #fff; display: flex; align-items: center; justify-content: center;
-    font-size: 20px; flex-shrink: 0; position: relative; z-index: 1;
-    margin-top: 16px;
+  .q-num { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--fig-light); line-height: 1; padding-top: 2px; }
+  .q h4 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+  .q p { font-size: 13px; color: var(--soft); line-height: 1.65; }
+
+  footer {
+    background: var(--ink); color: rgba(255,255,255,.25);
+    text-align: center; padding: 32px;
+    font-family: 'DM Mono', monospace; font-size: 11px; line-height: 1.8;
   }
-  .step-icon.urgent { border-color: var(--fig); background: var(--fig-light); }
-  .step-body { padding: 16px 0 36px; }
-  .step-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-  .step-title { font-size: 16px; font-weight: 700; color: var(--ink); }
-  .step-horizon { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
-  .step-horizon.now { background: var(--fig-light); color: var(--fig); }
-  .step-horizon.soon { background: #FFF8E6; color: var(--amber); }
-  .step-horizon.later { background: #F1F5F9; color: #64748B; }
-  .step-desc { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 12px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-family: 'DM Mono', monospace; font-size: 11px; background: #fff; border: 1px solid var(--rule); padding: 3px 10px; border-radius: 6px; color: var(--mid); }
-
-  /* AVOID */
-  .avoid { list-style: none; padding: 0; }
-  .avoid li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--rule); font-size: 14px; position: relative; color: var(--mid); }
-  .avoid li::before { content: '×'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-  .avoid li:last-child { border: none; }
-  .avoid strong { color: var(--ink); }
-
-  footer { background: var(--ink); color: rgba(255,255,255,.3); text-align: center; padding: 32px; font-family: 'DM Mono', monospace; font-size: 11px; }
-  footer span { color: var(--fig); }
+  footer span { color: rgba(255,255,255,.5); }
 
   @media(max-width:600px) {
     nav { padding: 0 20px; }
     .hero, .doc { padding-left: 20px; padding-right: 20px; }
-    .step { grid-template-columns: 40px 1fr; }
   }
 </style>
 </head>
@@ -150,187 +115,135 @@
 <div id="bar"></div>
 
 <nav>
-  <div class="logo">figma <span>× AI</span></div>
-  <div class="badge-wrap">
-    <div class="badge new">Updated · May 20</div>
-    <div class="badge">Post-Agent Launch</div>
-  </div>
+  <div class="logo">figma <span>thoughts</span></div>
+  <div class="badge">May 20, 2026</div>
 </nav>
 
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-glow"></div>
   <div class="hero-inner">
-    <div class="eyebrow">// Strategy Update · Figma Inc.</div>
-    <div class="hero-update">
-      <div class="hero-update-dot"></div>
-      <span>Figma Design Agent launched today — May 20, 2026</span>
-    </div>
-    <h1>What Figma does<br><em>next</em></h1>
-    <p>The agent ships Pillars 1 and 4 from the original strategy. Here's what's now confirmed, what remains open, and where to focus in the next 90 days.</p>
+    <div class="eyebrow">// A few observations</div>
+    <h1>Figma shipped the agent.<br><em>What comes next?</em></h1>
+    <p class="hero-sub">Some thinking on where Figma is after today's launch — what looks strong, what seems hard, and where the interesting open questions are. Shared in the spirit of genuine curiosity about the space.</p>
   </div>
 </section>
 
 <div class="doc">
 
-  <!-- SCORECARD -->
+  <!-- WHERE THINGS STAND -->
   <section class="sec">
     <div class="sec-head"><span class="sec-num">01</span><div class="sec-rule"></div></div>
-    <h2>Original Strategy — Scorecard</h2>
-    <p class="lead">The agent launch validates the core thesis. Three of five pillars are now being executed. Two remain open.</p>
+    <h2>First read on the agent</h2>
+    <p class="lead">The design agent launch feels like a meaningful answer to the competitive noise from Google Stitch and Claude Design. A few things stand out as particularly well-considered — and a couple of questions seem genuinely hard.</p>
 
-    <div class="status-grid">
-      <div class="status-card">
-        <div class="status-card-top">
-          <h4>Design System as AI Context</h4>
-          <div class="dot done"></div>
+    <div class="obs-grid">
+      <div class="obs-card">
+        <div class="obs-card-top">
+          <h4>Design system as native context</h4>
+          <div class="dot-lbl"><div class="dot g"></div><span class="dot-text g">strong</span></div>
         </div>
-        <div class="status-lbl done">✓ Shipped</div>
-        <p>Agent uses your tokens, components, and variables as first-class context. @ mentioning design system elements directly steers output.</p>
+        <p>Being able to @ mention your own tokens and components directly is a real moat. Other tools can generate UI — none of them know your system. This seems like exactly the right bet.</p>
       </div>
-      <div class="status-card">
-        <div class="status-card-top">
-          <h4>AI as Collaborator</h4>
-          <div class="dot done"></div>
+      <div class="obs-card">
+        <div class="obs-card-top">
+          <h4>Bulk editing and busywork</h4>
+          <div class="dot-lbl"><div class="dot g"></div><span class="dot-text g">strong</span></div>
         </div>
-        <div class="status-lbl done">✓ Shipped</div>
-        <p>Feedback summarization, stakeholder perspective modeling, design critique inside the canvas. Exactly the "AI review layer" called for.</p>
+        <p>Swapping components across screens, renaming variables, converting to dark mode in one prompt — this is the kind of work that actually kills flow. Solving it is more valuable than another generation feature.</p>
       </div>
-      <div class="status-card">
-        <div class="status-card-top">
-          <h4>Design → Production Pipeline</h4>
-          <div class="dot partial"></div>
+      <div class="obs-card">
+        <div class="obs-card-top">
+          <h4>Parallel prompting</h4>
+          <div class="dot-lbl"><div class="dot g"></div><span class="dot-text g">interesting</span></div>
         </div>
-        <div class="status-lbl partial">~ In Progress</div>
-        <p>MCP + Claude Code loop is live. Agent fits into the handoff. But the full frictionless canvas → merged PR experience isn't there yet.</p>
+        <p>Generating multiple directions simultaneously on a shared canvas is a genuinely new behavior. It's not obvious that anyone else can do this in the same way. Curious how teams will actually use it.</p>
       </div>
-      <div class="status-card">
-        <div class="status-card-top">
-          <h4>Free Tier for Make</h4>
-          <div class="dot open"></div>
+      <div class="obs-card">
+        <div class="obs-card-top">
+          <h4>MCP + Claude Code pipeline</h4>
+          <div class="dot-lbl"><div class="dot a"></div><span class="dot-text a">in progress</span></div>
         </div>
-        <div class="status-lbl open">○ Not Done</div>
-        <p>Agent is locked to paid Professional, Organization, and Enterprise seats. No free tier move to drive top-of-funnel growth yet.</p>
+        <p>The canvas-to-code story is taking shape but still requires developer setup. Closing that gap feels like the next important milestone — probably harder than it looks from the outside.</p>
       </div>
-      <div class="status-card">
-        <div class="status-card-top">
-          <h4>Enterprise AI Governance</h4>
-          <div class="dot open"></div>
+      <div class="obs-card">
+        <div class="obs-card-top">
+          <h4>Access and pricing</h4>
+          <div class="dot-lbl"><div class="dot a"></div><span class="dot-text a">open question</span></div>
         </div>
-        <div class="status-lbl open">○ Not Done</div>
-        <p>No announced SSO-controlled AI settings, compliance-safe AI, or no-training-on-customer-assets guarantees. Still an open enterprise ask.</p>
+        <p>Gating the agent to paid seats makes sense for now. The harder question is how to seed habits with the PMs and founders who currently reach for Lovable or Bolt by default.</p>
+      </div>
+      <div class="obs-card">
+        <div class="obs-card-top">
+          <h4>Enterprise deployment</h4>
+          <div class="dot-lbl"><div class="dot s"></div><span class="dot-text s">unclear</span></div>
+        </div>
+        <p>Large regulated companies will likely want clear guarantees before broadly deploying an agent on their design systems. Whether that's a near-term blocker or not, I genuinely don't know.</p>
       </div>
     </div>
 
-    <div class="callout ok">
-      <div class="callout-lbl">✦ What the agent got right that we underestimated</div>
-      <p>Bulk precision editing — swap components across dozens of screens, rename all variables, convert full files to dark mode — is more powerful than the doc anticipated. This isn't just AI-as-reviewer; it's AI-as-multiplier for the tedious work that kills designer flow.</p>
+    <div class="callout note">
+      <div class="callout-lbl">Note</div>
+      <p>A lot of this is speculation from the outside. The people actually building this have context that changes the picture entirely — these are just the questions that seem interesting from reading the launch.</p>
     </div>
   </section>
 
-  <!-- NEXT STEPS -->
+  <!-- OPEN QUESTIONS -->
   <section class="sec">
     <div class="sec-head"><span class="sec-num">02</span><div class="sec-rule"></div></div>
-    <h2>Next Steps</h2>
-    <p class="lead">With the agent live, the open questions are sharper. Here's where to focus — in order of urgency.</p>
+    <h2>The questions I keep coming back to</h2>
+    <p class="lead">Not prescriptions — just the things that feel genuinely hard and interesting about where Figma goes from here.</p>
 
-    <div class="steps">
-
-      <div class="step">
-        <div class="step-icon urgent">🆓</div>
-        <div class="step-body">
-          <div class="step-meta">
-            <div class="step-title">Launch a free tier for Make or the Agent</div>
-            <div class="step-horizon now">Now</div>
-          </div>
-          <div class="step-desc">The agent is gated to paid seats. That kills habit formation with the next generation of builders — PMs, founders, early-stage teams — who are currently defaulting to Lovable and Bolt because they're free. Every week without a free tier is a compounding loss. Even a limited "10 prompts/day" free plan changes the acquisition story.</div>
-          <div class="chips"><span class="chip">Standalone free plan</span><span class="chip">Top-of-funnel growth</span><span class="chip">Non-designer acquisition</span></div>
+    <div class="qs">
+      <div class="q">
+        <div class="q-num">1</div>
+        <div>
+          <h4>How do you win the builders who don't think of themselves as designers?</h4>
+          <p>PMs, founders, engineers who want to ship something fast are increasingly defaulting to tools with no learning curve and a free tier. Figma's depth is a strength for professional designers — but it can feel like overhead for that audience. What's the right entry point for them?</p>
         </div>
       </div>
-
-      <div class="step">
-        <div class="step-icon urgent">🔒</div>
-        <div class="step-body">
-          <div class="step-meta">
-            <div class="step-title">Ship enterprise AI governance</div>
-            <div class="step-horizon now">Now</div>
-          </div>
-          <div class="step-desc">Enterprise buyers need explicit guarantees before they let AI touch their design systems at scale. No training on customer assets, SSO-scoped AI permissions, audit logs for agent actions. This is table stakes for the $100K+ cohort and is not yet announced. Without it, the agent can't be deployed broadly inside regulated or IP-sensitive companies.</div>
-          <div class="chips"><span class="chip">No training on customer data</span><span class="chip">SSO AI permissions</span><span class="chip">Agent audit logs</span><span class="chip">Compliance packaging</span></div>
+      <div class="q">
+        <div class="q-num">2</div>
+        <div>
+          <h4>What does "Skills" become at scale?</h4>
+          <p>The idea of giving agents structured context about your team's design decisions feels like the most defensible long-term moat in the whole product. But the authoring experience and the sharing model seem like they'll determine whether it stays a power-user feature or becomes something every team uses by default.</p>
         </div>
       </div>
-
-      <div class="step">
-        <div class="step-icon">🔁</div>
-        <div class="step-body">
-          <div class="step-meta">
-            <div class="step-title">Close the canvas → PR loop</div>
-            <div class="step-horizon soon">Next 90 days</div>
-          </div>
-          <div class="step-desc">The MCP + Claude Code pipeline exists but is still multi-step and requires developer setup. The next unlock is making the loop seamless enough that a designer can send a frame directly to a PR without leaving Figma or writing a line of config. The agent already fits into the handoff — this is an integration depth and UX polish problem, not a capability gap.</div>
-          <div class="chips"><span class="chip">One-click code handoff</span><span class="chip">Agent-assisted PR creation</span><span class="chip">Claude Code deep integration</span></div>
+      <div class="q">
+        <div class="q-num">3</div>
+        <div>
+          <h4>How do you explain the MCP pipeline to a designer?</h4>
+          <p>The canvas-to-code story is genuinely compelling — but "MCP server" and "code handoff" aren't designer language. There's probably a naming and positioning challenge here that's as hard as the technical one. What does this feel like from the designer's side of the workflow?</p>
         </div>
       </div>
-
-      <div class="step">
-        <div class="step-icon">📐</div>
-        <div class="step-body">
-          <div class="step-meta">
-            <div class="step-title">Make "Skills" the design system standard</div>
-            <div class="step-horizon soon">Next 90 days</div>
-          </div>
-          <div class="step-desc">The agent blog mentions "skills" — a way to give agents context about your team's decisions and intent. This is the most defensible moat Figma has: a structured, versioned layer of design system knowledge that third-party agents can't replicate. Make it easy to author, share, and update skills. Turn it into a category before competitors understand what it is.</div>
-          <div class="chips"><span class="chip">Skills authoring UI</span><span class="chip">Skills marketplace</span><span class="chip">Team-level skill libraries</span></div>
+      <div class="q">
+        <div class="q-num">4</div>
+        <div>
+          <h4>Where does the agent end and direct manipulation begin?</h4>
+          <p>The launch post makes an interesting point: "going hands-on is often faster, more natural, and token-efficient than prompting your way to the ideal output." Getting the handoff between AI assistance and manual editing to feel seamless seems like a genuinely hard UX problem.</p>
         </div>
       </div>
-
-      <div class="step">
-        <div class="step-icon">⚡</div>
-        <div class="step-body">
-          <div class="step-meta">
-            <div class="step-title">Use parallel prompting as a marketing story</div>
-            <div class="step-horizon soon">Next 90 days</div>
-          </div>
-          <div class="step-desc">Running multiple design directions simultaneously is a genuinely new creative behavior — not just faster Figma, but a different way of exploring. No competitor has this on a shared canvas. This needs a strong narrative push: case studies, video demos, a design challenge built around it. It's the most differentiating capability in the agent and currently the least visible.</div>
-          <div class="chips"><span class="chip">Parallel prompting demos</span><span class="chip">Design exploration case studies</span><span class="chip">Creator program</span></div>
+      <div class="q">
+        <div class="q-num">5</div>
+        <div>
+          <h4>What's the right credit model at GA?</h4>
+          <p>Enterprise customers hit AI caps in March and largely paid for more — so demand is real. But pricing AI credits in a way that encourages broad usage rather than cautious, rationed usage seems like it matters a lot for whether the agent becomes a daily habit or an occasional tool.</p>
         </div>
       </div>
-
-      <div class="step">
-        <div class="step-icon">🌐</div>
-        <div class="step-body">
-          <div class="step-meta">
-            <div class="step-title">Turn the MCP ecosystem into a growth channel</div>
-            <div class="step-horizon later">6–12 months</div>
-          </div>
-          <div class="step-desc">Cursor, Claude Code, and other agentic dev tools pulling Figma context via MCP is not just an integration — it's distribution. Every developer who uses Figma context inside their AI coding tool is a potential Figma seat. Invest in the developer-facing MCP experience, publish metrics on MCP usage, and build a partner program around it.</div>
-          <div class="chips"><span class="chip">MCP developer experience</span><span class="chip">Agent partner program</span><span class="chip">Usage-based expansion</span></div>
-        </div>
-      </div>
-
     </div>
-  </section>
 
-  <!-- WHAT NOT TO DO -->
-  <section class="sec">
-    <div class="sec-head"><span class="sec-num">03</span><div class="sec-rule"></div></div>
-    <h2>Still true: what not to do</h2>
-    <ul class="avoid">
-      <li><strong>Don't declare victory.</strong> The agent ships two pillars. Google Stitch, Lovable, and Claude Design are still shipping fast. The agent beta is just the opening move.</li>
-      <li><strong>Don't keep the agent behind a paywall indefinitely.</strong> The free-tier window is closing. Every month of gating is habit-formation gifted to competitors with generous free plans.</li>
-      <li><strong>Don't let the MCP story stay developer-only.</strong> The canvas-to-code pipeline needs a designer-friendly face. Most designers don't know what MCP is — they just want their frames to become code.</li>
-      <li><strong>Don't neglect Skills.</strong> If Figma doesn't build the authoring and sharing experience for Skills, someone else will — and the moat evaporates.</li>
-    </ul>
-
-    <div class="callout warn">
-      <div class="callout-lbl">⚠ The credit model risk</div>
-      <p>The agent is free during beta but will consume AI credits at GA. After enterprise customers hit usage caps in March and mostly paid for more, Figma knows usage is real — but aggressive credit pricing at GA could trigger churn in exactly the teams deepening the most. Price for adoption, not extraction, at this stage.</p>
+    <div class="callout">
+      <div class="callout-lbl">What feels exciting about this space</div>
+      <p>The idea that a design system could become the AI's first-class context — not just a library of components but a living expression of how a team thinks about product — feels like a genuinely new category. Whether that ends up being called "Skills" or something else, it seems like the kind of problem worth working on.</p>
     </div>
   </section>
 
 </div>
 
-<footer>Figma AI Strategy · <span>Updated May 20, 2026</span> · Post-Agent Launch · Confidential</footer>
+<footer>
+  <span>Made with genuine curiosity about the space.</span><br>
+  Happy to be wrong about any of this.
+</footer>
 
 <script>
   window.addEventListener('scroll', () => {
@@ -340,8 +253,8 @@
   const obs = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
   }), { threshold: 0.08 });
-  document.querySelectorAll('.step, .status-card').forEach(el => {
-    el.style.cssText += 'opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease';
+  document.querySelectorAll('.q, .obs-card').forEach(el => {
+    el.style.cssText += 'opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease';
     obs.observe(el);
   });
 </script>
